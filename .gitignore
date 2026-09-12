@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# dependencies / build output
+node_modules/
+dist/
+
+# editors
+.vscode/
+.idea/
