@@ -1,0 +1,18 @@
+# Graph construction configuration — frozen Stage 1 defaults (PLAN §4, §8, §10.1).
+#
+# weight_magnitude_policy is the §10.1 decision made by the orchestrator before
+# Stage 3: options are raw | log1p | degree_normalized; FROZEN VALUE: log1p.
+# It must be recorded in the graph manifest (data/processed/graph_manifest.json)
+# and run provenance, and it must NEVER be tuned against Pong outcomes (PLAN
+# §54) — at most against the fixed calibration batteries (PLAN §19, §22).
+
+dataset: "MaleCNS v1.0"
+
+raw_dir: data/raw
+processed_dir: data/processed
+
+# Retain only directed connections with at least this many synapses (PLAN §3.2).
+# Loosen only via the documented ladder: >= 5 -> >= 4 -> >= 3.
+minimum_synapse_count: 5
+
+weight_magnitude_policy: log1p

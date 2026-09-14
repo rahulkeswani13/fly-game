@@ -1,0 +1,69 @@
+# Visual stimulus configuration (PLAN §18 example constants; Stage 5 encoder
+# values FROZEN by calibration below).
+#
+# Do not tune these against match wins (PLAN §18); tune only enough to
+# generate stable, measurable visual responses against the fixed calibration
+# battery (PLAN §19, §55).
+
+image_width: 128
+image_height: 64
+target_sigma_px: 3.0
+input_lowpass_ms: 30
+view_span: 0.75
+
+# --- Stage 4: frozen retinal-mapping constants (PLAN §17 Option A) ----------
+# WING-adapted mapping (jaredpalmer/fly-dating-app, MIT via nftechie/stonkfly;
+# see THIRD_PARTY.md). Photoreceptors carry no hex coordinates of their own,
+# so columns are inferred from modal contacts onto hex-annotated targets and
+# embedded exactly the WING way. FROZEN before any Pong evaluation; never
+# learned from Pong score (PLAN §17, §54). Implemented in
+# flypong/vision/retina.py — the values below must stay in sync with it.
+
+eye_axis: "axial_cartesian"  # x = hex1 - 0.5*hex2 ; y = (sqrt(3)/2)*hex2 (WING)
+eye_side_source: "root_side" # photoreceptor eye side (somaSide is mostly null)
+left_viewport_span: 0.60     # left eye tiles image u in [0.00, 0.60] (WING)
+right_viewport_offset: 0.40  # right eye tiles image u in [0.40, 1.00] (WING)
+right_eye_mirrored: true     # u = 0.40 + 0.60*(1 - z_x): frontal margins meet
+                             # near image center; e > 0 = right side (§35)
+r8_included: true            # R8p/R8y get vf coordinates in the frozen map ...
+driven_kinds: ["R1-R6"]      # ... but V0/V1 drive R1-R6 only (PLAN §17)
+
+# --- Stage 5: encoder polarity + tonic background (PLAN §18/§19, §52-D) -----
+# Every R1-R6 output is histaminergic (edge sign -1, frozen §10 policy), so a
+# bright target alone can only inhibit downstream neurons and this LIF baseline
+# (v_rest == v_reset) can never disinhibit into a spike. Stage 5 therefore
+# encodes the target as a CONTRAST ON TONIC PHOTORECEPTOR BACKGROUND:
+#   drive_i = background_drive - contrast_gain * filtered_intensity_i
+# i.e. uniform illumination with a dark spot at the target -> disinhibition at
+# the target's retinotopic location. Combined with the kernel's documented
+# Poisson background (config/brain.yaml background_rate_hz/background_gain),
+# which supplies the tonic excitatory baseline. Calibrated ONLY against the
+# fixed §19 battery (criteria: mean network rate in a sane band, no runaway,
+# reproducible position-tuned sustained downstream response); FROZEN after
+# calibration, never tuned against Pong outcomes (PLAN §54).
+# STATUS: FROZEN at the end of Stage 5/6 calibration (2026-09-13).
+# WINNER: target_polarity=dark_on_background, background_drive=12.0,
+# contrast_gain=12.0, input_lowpass_ms=30 — chosen ONLY from the fixed
+# calibration batteries (PLAN §19/§22/§55), never from Pong outcomes (§54):
+#   * batteries data/calibration/vision_battery_20260913_173051_screen44
+#     (drive 4x4) and vision_battery_20260913_173051_screen1212 (drive 12x12),
+#     both: full graph (6.24M edges), 3 s held B/C/D targets, brain seeds
+#     1042+2042, Poisson background 150 Hz x gain 4 (config/brain.yaml).
+#   * drive 12x12 gave the most sign-consistent lamina carriers (60/61 of the
+#     >=0.5 Hz both-seed set, shuffle p=0.0005) and the strongest downstream
+#     steering signal in the hop diagnostic
+#     (vision_battery_20260913_163054_hop_probe_drive12x12/hop_diagnostic.json:
+#     1-hop corr 0.999, 10/10 carriers p=0.003; 1-2-hop corr 0.995, 61/70
+#     p=0.0005).
+#   * Stage 6 screen on the frozen visual candidate population (65 neurons,
+#     23 L / 42 R; data/processed/decoder_population_candidates.json):
+#     drive 12x12 -> 45 qualifying (28 R / 17 L), swing 2.32 Hz vs
+#     population cross-seed null 0.52 Hz; drive 4x4 -> only 12 qualifying
+#     (6 R / 6 L), swing 1.50 Hz vs null 0.56 Hz. 12x12 selected
+#     (decoder_calibration_20260913_174429 / _174501 reports).
+#   * The steering readout is taken from visual-pathway neurons per owner
+#     decision Revision 2.2 (the §21 descending-neuron readout was
+#     experimentally refuted); see docs/DECISIONS.md.
+target_polarity: "dark_on_background"  # "bright_target" | "dark_on_background"
+background_drive: 12.0            # I_bg: tonic current (mV-equiv) per driven photoreceptor
+contrast_gain: 12.0               # dark-spot depth at peak target intensity

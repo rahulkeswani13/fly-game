@@ -1,0 +1,34 @@
+# Pong environment and game configuration — frozen Stage 1 defaults
+# (PLAN §26, §27, §39, §40). Normalized court coordinates.
+#
+# game_seed / brain_a_seed / brain_b_seed follow PLAN §39. serve_policy is
+# frozen as "alternate" (PLAN §40) and is never tuned to manufacture close
+# games. Game parameters (ball speed, paddle size, VMAX) are engineering
+# choices for a playable timescale (PLAN §55) — not optimized for score
+# (PLAN §54).
+
+court_x: [-1.0, 1.0]
+court_y: [-0.75, 0.75]
+
+left_paddle_x: -0.92
+right_paddle_x: 0.92
+paddle_height: 0.28
+paddle_width: 0.03
+ball_radius: 0.025
+
+ball_speed_x_units_per_s: 0.75   # slow, seconds-scale traversal (PLAN §27)
+serve_vy_range: [-0.35, 0.35]    # nonzero range: avoids perfectly horizontal serves (PLAN §27)
+serve_min_abs_vy: 0.05           # added Stage 8: lower |vy| bound on serves, rejects near-horizontal draws (PLAN §27)
+
+paddle_max_speed_units_per_s: 0.9
+impact_gain: 0.5                 # deterministic impact-location effect (PLAN §28)
+
+outer_dt_s: 0.02                 # master outer tick: 20 ms (PLAN §14)
+game_hz: 50
+
+serve_policy: "alternate"        # deterministic; frozen (PLAN §40)
+target_score: 5                  # first to 5 (PLAN §40)
+
+game_seed: 42
+brain_a_seed: 1001
+brain_b_seed: 2001

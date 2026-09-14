@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flypong"
+version = "0.1.0"
+description = "Fly-vs-fly Pong driven by two MaleCNS connectome simulations (no training, no reward, no game-aware controller)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "rahulkeswani13" }]
+keywords = ["connectome", "drosophila", "malecns", "pong", "spiking-network"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy",
+    "pyyaml",
+    "polars",
+    "pyarrow",
+    "tqdm",
+    "matplotlib",
+    "psutil",
+    "pygame",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["flypong*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: long-running integration tests (stream real MaleCNS raw data; minutes)",
+]

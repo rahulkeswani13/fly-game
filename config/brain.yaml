@@ -1,0 +1,115 @@
+# Neural parameters (LIF) — PLAN §10, §10.1, §12, §39.
+#
+# Stage 3 (2026-09-12): the LIF constants below were ADOPTED from the
+# published reference kernel philshiu/Drosophila_brain_model (MIT), file
+# `scratch-fly-refs/Drosophila_brain_model/model.py`, `default_params` dict.
+# Each constant carries a comment citing the source variable name and the
+# paper that the reference itself cites.
+#
+# FROZEN FOR CLOSED LOOP:
+#   * every value in this file (including transmitter_signs below)
+#   * the weight magnitude policy (log1p) in config/graph.yaml
+#   * input_drive_form (injected_current)
+# They must NEVER be tuned against Pong outcomes (PLAN §54). They may be
+# revisited only against the fixed calibration batteries (PLAN §19 visual
+# battery, §22 decoder battery), never against match scores.
+#
+# NOTE on the two time constants: the reference model defines BOTH
+#   t_mbr = 20 ms  — membrane time constant, enters dv/dt
+#   tau   =  5 ms  — synaptic-current (g) decay, enters dg/dt
+# These map to tau_m_ms and tau_syn_ms respectively (see below).
+
+# -- Membrane and synapse (philshiu model.py `default_params`) --------------
+
+# v_0 — resting potential; Kakaria & de Bivort 2017,
+# doi:10.3389/fnbeh.2017.00008 (as cited in model.py).
+v_rest: -52.0
+
+# v_rst — reset potential after spike. In the reference v_rst == v_0 exactly
+# (reset-to-rest), and the spike reset is 'v = v_rst; g = 0*mV' (eq_rst):
+# resetting a neuron also clears its synaptic current. The kernel (Stage 3
+# flypong/brain/simulator.py) implements exactly these semantics.
+v_reset: -52.0
+
+# v_th — spike threshold ('v > v_th', strict); Kakaria & de Bivort 2017.
+v_thresh: -45.0
+
+# t_mbr — membrane time constant (C*R = .002 uF * 10. Mohm per model.py);
+# Kakaria & de Bivort 2017.
+tau_m_ms: 20.0
+
+# tau — synaptic-current decay time constant; Jürgensen et al 2021,
+# doi:10.1088/2634-4386/ac3ba6 (as cited in model.py).
+tau_syn_ms: 5.0
+
+# t_rfc — refractory period; Lazar et al 2021, doi:10.7554/eLife.62362.
+refractory_ms: 2.2
+
+# t_dly — synaptic delay for changes in the post-synaptic neuron;
+# Paul et al 2015, doi:10.3389/fncel.2015.00029.
+delay_ms: 1.8
+
+# w_syn — weight per synapse (explicit free parameter in model.py). One
+# delivered event changes the target's synaptic current by
+# w_syn_mV * weight[edge] (signed float32; |weight| = log1p(synapse_count)
+# <= 7.86 in the current graph, so the largest single delivery is ~2.1 mV).
+w_syn_mV: 0.275
+
+# -- Event-driven kernel numerics (Stage 3; engineering constants, §51.4) ---
+#
+# Neurons whose (v, g) sit below these epsilons are snapped to exact rest and
+# leave the active set (documented snap-to-rest approximation in
+# flypong/brain/simulator.py). 1e-4 mV is ~1/2700 of one minimum-synapse
+# delivery; 1e-6 mV is ~4e-7 of it. Not tuned against anything.
+v_snap_eps_mV: 0.0001
+g_snap_eps_mV: 0.000001
+
+# -- Optional Poisson background (philshiu baseline semantics) --------------
+#
+# philshiu's baseline drives selected neurons with PoissonInput(r_poi,
+# weight = w_syn * f_poi) directly onto v. We support the same mechanism:
+#   background_rate_hz = 0.0  -> OFF.
+#   background_rate_hz > 0     -> every neuron samples Bernoulli events per
+#                                 substep at this rate; each event adds
+#                                 w_syn_mV * background_gain directly to v
+#                                 (PoissonInput target_var='v' semantics).
+#                                 NOTE: this makes every substep O(N).
+# philshiu defaults: r_poi = 150 Hz, f_poi = 250.
+#
+# FROZEN 2026-09-13 (owner-approved at the Stage 5/6 freeze): the values below
+# are the neural baseline the ENTIRE Stage 5/6 calibration ran with — every
+# battery manifest (vision_battery_20260912_180951 onward, incl.
+# vision_battery_20260913_173051_screen44 / _screen1212) records
+# background_rate_hz 150.0 / background_gain 4.0 — so the closed loop must run
+# exactly this baseline for the frozen decoder values to apply. Per PLAN §39
+# this noise belongs to the chosen neural baseline (it is what makes the
+# visual contrast readable downstream); it was selected only from the fixed
+# calibration batteries, never against Pong outcomes (PLAN §54).
+background_rate_hz: 150.0
+background_gain: 4.0
+
+# -- Timing and drive form (frozen) ------------------------------------------
+
+# Master neural substep (PLAN §14): the outer game tick is 20 ms and the
+# kernel advances 200 substeps per outer tick. Frozen Stage 3 decision.
+dt_ms: 0.1
+
+# How visual drive enters the network. FROZEN before Stage 3 as
+# injected_current: drive values enter the membrane equation as an additive
+# current term (mV-equivalent units; see flypong/brain/simulator.py).
+input_drive_form: injected_current
+
+# Input drive gain for the visual pathway (Stage 4): drive values are
+# filtered_intensity * input_gain (flypong/vision/retina.py). 1.0 keeps the
+# drive in [0, 1]; FROZEN before closed loop; adjust only against the
+# calibration batteries (PLAN §19), never against Pong outcomes (PLAN §54).
+input_gain: 1.0
+
+# -- Edge sign policy (FROZEN, exactly per PLAN §10) -------------------------
+
+transmitter_signs:
+  acetylcholine: 1.0
+  gaba: -1.0
+  histamine: -1.0
+  glutamate: -1.0
+  unknown: 1.0

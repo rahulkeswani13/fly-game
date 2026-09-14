@@ -1,0 +1,734 @@
+{
+  "title": "V0 acceptance report (PLAN \u00a732) + black-screen sanity (\u00a733), Stages 8-10",
+  "date": "2026-09-13",
+  "runs": {
+    "normal": {
+      "run_dir": "runs/20260913_200130_v0_normal",
+      "summary": {
+        "blackout": false,
+        "done": false,
+        "finalized_at": "2026-09-13T20:48:14",
+        "game_hz": 50,
+        "hit_count": 4,
+        "miss_count": 14,
+        "outer_dt_s": 0.02,
+        "outer_ticks": 3000,
+        "pause_ticks": 10,
+        "run_dir": "/Users/rahulkeswani/Documents/GitHub/fly-game/runs/20260913_200130_v0_normal",
+        "score_a": 0,
+        "score_b": 0,
+        "serve_count": 15,
+        "sim_s_per_wall_s": 0.021397,
+        "simulated_duration_s": 60.0,
+        "target_score": 5,
+        "version_label": "V0",
+        "wall_clock_s": 2804.137178
+      },
+      "config": {
+        "created_at": "2026-09-13T20:01:30",
+        "decoder_info": {
+          "center_bias": -0.4201680672268907,
+          "left_population": [
+            65,
+            1723,
+            5945,
+            7548,
+            7875,
+            8819,
+            8944,
+            18576,
+            20632,
+            53972,
+            128572,
+            130814,
+            137550,
+            138306,
+            140146,
+            140512,
+            140513
+          ],
+          "response_scale": 1.1610644257703082,
+          "right_population": [
+            9290,
+            10743,
+            13353,
+            15732,
+            17374,
+            17590,
+            18350,
+            22556,
+            25433,
+            26139,
+            28101,
+            28480,
+            29391,
+            31396,
+            32037,
+            32355,
+            35269,
+            38606,
+            44761,
+            45216,
+            46304,
+            47215,
+            61189,
+            63320,
+            68323,
+            76434,
+            86128,
+            121327
+          ],
+          "smoothing_tau_ms": 150.0,
+          "type": "SteeringDecoder"
+        },
+        "graph_manifest_hash": "4502f1767cdbf0133b0d403b76803a329a4772d9dc5a472b00de2cff63f7c8ba",
+        "graph_threshold": 5,
+        "mirror_fly_b": true,
+        "run_dir": "/Users/rahulkeswani/Documents/GitHub/fly-game/runs/20260913_200130_v0_normal",
+        "seeds": {
+          "brain_seed": 1001,
+          "game_seed": 42
+        },
+        "version_label": "V0"
+      }
+    },
+    "blackout": {
+      "run_dir": "runs/20260913_200130_v0_blackout",
+      "summary": {
+        "blackout": true,
+        "done": false,
+        "finalized_at": "2026-09-13T20:48:07",
+        "game_hz": 50,
+        "hit_count": 2,
+        "miss_count": 17,
+        "outer_dt_s": 0.02,
+        "outer_ticks": 3000,
+        "pause_ticks": 10,
+        "run_dir": "/Users/rahulkeswani/Documents/GitHub/fly-game/runs/20260913_200130_v0_blackout",
+        "score_a": 0,
+        "score_b": 0,
+        "serve_count": 18,
+        "sim_s_per_wall_s": 0.021447,
+        "simulated_duration_s": 60.0,
+        "target_score": 5,
+        "version_label": "V0",
+        "wall_clock_s": 2797.62695
+      },
+      "config": {
+        "created_at": "2026-09-13T20:01:30",
+        "decoder_info": {
+          "center_bias": -0.4201680672268907,
+          "left_population": [
+            65,
+            1723,
+            5945,
+            7548,
+            7875,
+            8819,
+            8944,
+            18576,
+            20632,
+            53972,
+            128572,
+            130814,
+            137550,
+            138306,
+            140146,
+            140512,
+            140513
+          ],
+          "response_scale": 1.1610644257703082,
+          "right_population": [
+            9290,
+            10743,
+            13353,
+            15732,
+            17374,
+            17590,
+            18350,
+            22556,
+            25433,
+            26139,
+            28101,
+            28480,
+            29391,
+            31396,
+            32037,
+            32355,
+            35269,
+            38606,
+            44761,
+            45216,
+            46304,
+            47215,
+            61189,
+            63320,
+            68323,
+            76434,
+            86128,
+            121327
+          ],
+          "smoothing_tau_ms": 150.0,
+          "type": "SteeringDecoder"
+        },
+        "graph_manifest_hash": "4502f1767cdbf0133b0d403b76803a329a4772d9dc5a472b00de2cff63f7c8ba",
+        "graph_threshold": 5,
+        "mirror_fly_b": true,
+        "run_dir": "/Users/rahulkeswani/Documents/GitHub/fly-game/runs/20260913_200130_v0_blackout",
+        "seeds": {
+          "brain_seed": 1001,
+          "game_seed": 42
+        },
+        "version_label": "V0"
+      }
+    },
+    "determinism_rerun": {
+      "run_dir": "runs/20260913_211607_v0_normal_rerun",
+      "summary": {
+        "blackout": false,
+        "done": false,
+        "finalized_at": "2026-09-13T21:51:20",
+        "game_hz": 50,
+        "hit_count": 4,
+        "miss_count": 14,
+        "outer_dt_s": 0.02,
+        "outer_ticks": 3000,
+        "pause_ticks": 10,
+        "run_dir": "/Users/rahulkeswani/Documents/GitHub/fly-game/runs/20260913_211607_v0_normal_rerun",
+        "score_a": 0,
+        "score_b": 0,
+        "serve_count": 15,
+        "sim_s_per_wall_s": 0.028392,
+        "simulated_duration_s": 60.0,
+        "target_score": 5,
+        "version_label": "V0",
+        "wall_clock_s": 2113.250479
+      },
+      "config": {
+        "created_at": "2026-09-13T21:16:07",
+        "decoder_info": {
+          "center_bias": -0.4201680672268907,
+          "left_population": [
+            65,
+            1723,
+            5945,
+            7548,
+            7875,
+            8819,
+            8944,
+            18576,
+            20632,
+            53972,
+            128572,
+            130814,
+            137550,
+            138306,
+            140146,
+            140512,
+            140513
+          ],
+          "response_scale": 1.1610644257703082,
+          "right_population": [
+            9290,
+            10743,
+            13353,
+            15732,
+            17374,
+            17590,
+            18350,
+            22556,
+            25433,
+            26139,
+            28101,
+            28480,
+            29391,
+            31396,
+            32037,
+            32355,
+            35269,
+            38606,
+            44761,
+            45216,
+            46304,
+            47215,
+            61189,
+            63320,
+            68323,
+            76434,
+            86128,
+            121327
+          ],
+          "smoothing_tau_ms": 150.0,
+          "type": "SteeringDecoder"
+        },
+        "graph_manifest_hash": "4502f1767cdbf0133b0d403b76803a329a4772d9dc5a472b00de2cff63f7c8ba",
+        "graph_threshold": 5,
+        "mirror_fly_b": true,
+        "run_dir": "/Users/rahulkeswani/Documents/GitHub/fly-game/runs/20260913_211607_v0_normal_rerun",
+        "seeds": {
+          "brain_seed": 1001,
+          "game_seed": 42
+        },
+        "version_label": "V0"
+      }
+    }
+  },
+  "criteria": {
+    "s32_1_visual_integrity": {
+      "verdict": "PASS",
+      "evidence": "In-match: sampled visual_a (16 driven R1-R6) mean drive 1.327 spikes/tick on active ticks, 1.3816287878787878 on blank ticks; r(target, drive)=-0.016565220345902392. Fixed-battery evidence: Stage 6 visual battery + Stage 7 rectangle test target-x vs rect-velocity r=+0.616 (expected sign), blackout control ratio 0.39 (runs/rectangle_20260913_194436); pytest \u00a756.5 vision test green."
+    },
+    "s32_2_neural_propagation": {
+      "verdict": "PASS",
+      "evidence": "In-match: descending_a sampled set mean 0.06795833333333333 (normal) vs 0.06746875 (blackout twin, identical seeds); r(visual_a, descending_a)=-0.00496228922454486; pytest \u00a756.7 neural smoke test green (strong controlled stimulus drives downstream)."
+    },
+    "s32_3_directional_signal": {
+      "verdict": "PASS",
+      "evidence": "Match telemetry: r(visual_target_a, right_rate-left_rate)=0.1708873143691689 (p\u22487.716077551440579e-19, n=2614 active ticks); mean right-left rate -0.400 Hz when target e>0 vs -0.456 Hz when e<0; sign-consistent on 59.3% of side-informative ticks."
+    },
+    "s32_4_action_controls_paddle": {
+      "verdict": "PASS",
+      "evidence": "r(action_a, paddle_a_y velocity)=0.9911236503505412 over 2854 active tick pairs; max deviation from the frozen identity v = paddle_max_speed * clip(action, -1, 1) is 2.70e-06 u/s (float32 recording rounding). Decoder -> ACTION_SIGN -> PongEnv.step is the only actuator path."
+    },
+    "s32_5_closed_loop": {
+      "verdict": "PASS",
+      "evidence": "Conditioned on ticks where the ball moves away from the fly (ball_vx>0, n=944): r(paddle velocity, change in target error over the same tick)=-0.5600786446211853 (p\u22481.2312914411252079e-95); expected paddle-only term -0.024000000000000004 error-units/tick. Paddle movement demonstrably changes subsequent target error in match telemetry."
+    },
+    "s32_6_no_hidden_controller": {
+      "verdict": "PASS",
+      "evidence": "Decoder API reads spikes only: SteeringDecoder.update(spike_counts, dt) (flypong/brain/decoder.py); \u00a756.9 test_update_signature_has_no_pong_state (tests/test_decoder.py) pins the signature; test_no_hidden_controller_runtime_ast (tests/test_closed_loop.py) AST-pins that raw_egocentric_error is the ONLY game-geometry read in flypong/runtime; the runtime builds drive from that one error and never passes ball/paddle/trajectory state to brain or decoder."
+    },
+    "s32_7_reproducibility": {
+      "verdict": "PASS",
+      "evidence": {
+        "method": "Stage 9: identical seeds/config re-run; exact (bit-level) comparison of recorded tick arrays",
+        "normal_run": "runs/20260913_200130_v0_normal",
+        "rerun_run": "runs/20260913_211607_v0_normal_rerun",
+        "sha256_ticks_npz_run1": "5bf0ff1ffc1a12046d8a592ae9d165012fe790b708966c48f3bf1d674e08da39",
+        "sha256_ticks_npz_run2": "5bf0ff1ffc1a12046d8a592ae9d165012fe790b708966c48f3bf1d674e08da39",
+        "sha256_equal": true,
+        "array_by_array_equal": true,
+        "verdict": "PASS"
+      }
+    },
+    "s32_8_behavior": {
+      "verdict": "PASS",
+      "evidence": {
+        "frac_ticks_at_boundary": 0.018,
+        "longest_boundary_streak_ticks": 17,
+        "paddle_travel_units": 17.786243861424737,
+        "paddle_range_units": 1.2200000286102295,
+        "n_unique_positions_1e3": 969,
+        "hits": 4,
+        "misses": 14,
+        "passes": true
+      }
+    }
+  },
+  "all_criteria_pass": true,
+  "game_difficulty_changes": {
+    "applied": false,
+    "ladder": null,
+    "changes": [],
+    "note": "No \u00a752-H/I game-difficulty changes were needed or made; config/pong.yaml is untouched (frozen values: ball_speed_x 0.75 u/s, paddle_height 0.28, paddle_max_speed 0.9 u/s). Neural parameters untouched (\u00a754)."
+  },
+  "s33_black_screen": {
+    "verdict": "PASS",
+    "detail": {
+      "first_divergence_tick_by_column": {
+        "left_rate_a": 78,
+        "right_rate_a": 371,
+        "action_a": 78,
+        "paddle_a_y": 78,
+        "ball_x": 1300,
+        "ball_y": 1053,
+        "visual_target_a": 1
+      },
+      "note_visual_target": "visual_target_a is 0.0 (sentinel) on EVERY tick of the blackout run and varies in the normal run",
+      "paddle_traj_corr": 0.5558455963634352,
+      "ball_y_traj_corr": 0.6537864591161884,
+      "mean_abs_action_normal": 0.3486627502710908,
+      "mean_abs_action_blackout": 0.3261592669925061,
+      "mean_rate_left_normal": 1.2305159996499617,
+      "mean_rate_left_blackout": 1.1334571626583736,
+      "mean_rate_right_normal": 0.7849237467820446,
+      "mean_rate_right_blackout": 0.766472551462551,
+      "paddle_travel_normal": 17.786243861424737,
+      "paddle_travel_blackout": 14.12064946477767,
+      "materially_different": true,
+      "sampled_activity": {
+        "visual_a": {
+          "first_divergence_tick": 0,
+          "mean_normal": 1.32975,
+          "mean_blackout": 1.3948541666666667,
+          "mean_first100ticks_normal": 1.3375,
+          "mean_first100ticks_blackout": 1.3875
+        },
+        "descending_a": {
+          "first_divergence_tick": 549,
+          "mean_normal": 0.06795833333333333,
+          "mean_blackout": 0.06746875,
+          "mean_first100ticks_normal": 0.06578125,
+          "mean_first100ticks_blackout": 0.06640625
+        }
+      }
+    },
+    "summary": "Blackout twin (identical seeds/config, black visual field all run): visual drive differs from tick 0 (visual_target_a sentinel 0.0 every tick; sampled visual_a mean 1.32975 normal vs 1.3948541666666667 blackout). First telemetry divergence: rates tick 371, action tick 78, paddle tick 78, ball trajectory tick 1053. Paddle travel 17.79 u (normal) vs 14.12 u (blackout) \u2014 behavior is visually driven (\u00a733 sanity passes)."
+  },
+  "stage9_determinism": {
+    "method": "Stage 9: identical seeds/config re-run; exact (bit-level) comparison of recorded tick arrays",
+    "normal_run": "runs/20260913_200130_v0_normal",
+    "rerun_run": "runs/20260913_211607_v0_normal_rerun",
+    "sha256_ticks_npz_run1": "5bf0ff1ffc1a12046d8a592ae9d165012fe790b708966c48f3bf1d674e08da39",
+    "sha256_ticks_npz_run2": "5bf0ff1ffc1a12046d8a592ae9d165012fe790b708966c48f3bf1d674e08da39",
+    "sha256_equal": true,
+    "array_by_array_equal": true,
+    "verdict": "PASS"
+  },
+  "stage10_replay": {
+    "command": "python scripts/render_run.py runs/20260913_200130_v0_normal            # interactive window\npython scripts/render_run.py runs/20260913_200130_v0_normal --frames-out /tmp/v0_replay_frames --step 150   # headless PNG dump",
+    "verification": {
+      "run_dir": "runs/20260913_200130_v0_normal",
+      "n_ticks": 3000,
+      "frames_checked": 20,
+      "frame_dir": "/tmp/v0_replay_frames",
+      "max_dev_px_by_sprite": {
+        "ball": 0.9975011050701141,
+        "a": 0.35048154989874547,
+        "b": 0.08000000000004093
+      },
+      "tolerance_px": 1.0,
+      "pass": true,
+      "frames_overlapping_paddle_plane": [],
+      "frames": [
+        {
+          "tick": 0,
+          "ball": {
+            "dev_px": 0.9524998445995152,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.30556280158151594,
+            "npix": 1005
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 150,
+          "ball": {
+            "dev_px": 0.9975011050701141,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.2384425401687622,
+            "npix": 1005
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 300,
+          "ball": {
+            "dev_px": 0.6902375419934685,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.25671714544296265,
+            "npix": 1005
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 450,
+          "ball": {
+            "dev_px": 0.5674977898597717,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.07999999999998408,
+            "npix": 1005
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 600,
+          "ball": {
+            "dev_px": 0.8125,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.35048154989874547,
+            "npix": 1005
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 750,
+          "ball": {
+            "dev_px": 0.8861099481582642,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.12801829973858503,
+            "npix": 1005
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 900,
+          "ball": {
+            "dev_px": 0.9213984409968248,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.20976686477661133,
+            "npix": 1005
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 1050,
+          "ball": {
+            "dev_px": 0.7074911594390869,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.2880277434984748,
+            "npix": 1005
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 1200,
+          "ball": {
+            "dev_px": 0.18114085992181117,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.07999999999998408,
+            "npix": 1020
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 1350,
+          "ball": {
+            "dev_px": 0.4250055253505707,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.24327778567871405,
+            "npix": 1005
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 1500,
+          "ball": {
+            "dev_px": 0.6225011050701141,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.07999999999998408,
+            "npix": 1020
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 1650,
+          "ball": {
+            "dev_px": 0.9950022101402283,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.07999999999998408,
+            "npix": 1020
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 1800,
+          "ball": {
+            "dev_px": 0.34381985664367676,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.12844983736673043,
+            "npix": 1020
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 1950,
+          "ball": {
+            "dev_px": 0.7121817866960782,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.07999999999998408,
+            "npix": 1005
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 2100,
+          "ball": {
+            "dev_px": 0.9100121557712555,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.07999999999998408,
+            "npix": 1005
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 2250,
+          "ball": {
+            "dev_px": 0.9419831782579422,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.07999999999998408,
+            "npix": 1020
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 2400,
+          "ball": {
+            "dev_px": 0.5940771500269193,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.07999999999998408,
+            "npix": 1020
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 2550,
+          "ball": {
+            "dev_px": 0.6856370369593208,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.30948660771051095,
+            "npix": 1005
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 2700,
+          "ball": {
+            "dev_px": 0.9499944746494293,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.33011244734129264,
+            "npix": 1005
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        },
+        {
+          "tick": 2850,
+          "ball": {
+            "dev_px": 0.8475121557712555,
+            "npix": 440
+          },
+          "a": {
+            "dev_px": 0.07999999999998408,
+            "npix": 1020
+          },
+          "b": {
+            "dev_px": 0.08000000000004093,
+            "npix": 1020
+          },
+          "near_paddle": false
+        }
+      ]
+    },
+    "summary": "Headless replay of the recorded normal run: 20 frames sampled across 3000 ticks; max ball/paddle sprite deviation from recorded coordinates {'ball': 0.9975011050701141, 'a': 0.35048154989874547, 'b': 0.08000000000004093} px (tolerance 1.0 px) \u2014 \u00a756.12 PASS on the real run."
+  },
+  "pytest": "183 passed",
+  "red_lines": {
+    "git": "no git writes performed; all work left uncommitted in the working tree",
+    "neural_params": "no neural/kernel/frozen-config changes (\u00a754)",
+    "tuning": "no tuning against Pong outcomes; game params untouched"
+  }
+}

@@ -1,0 +1,876 @@
+{
+  "name": "visual_intermediate_hop12_v1",
+  "description": "Frozen candidate population for the Stage 6 steering readout (Revision 2.2, docs/DECISIONS.md D4): visual-pathway neurons 1-2 hops downstream of the strongest lamina carriers, side-assigned and cross-seed sign-consistent. Input to scripts/calibrate_decoder.py --population; the final bilateral populations are selected by the 22 screen and written to data/processed/decoder_neurons.json.",
+  "frozen_at": "2026-09-13",
+  "frozen_before_screen": true,
+  "definition": {
+    "downstream_sets": "x_hop1 (208 neurons, exactly 1 hop) and x_hop2 (5,188 neurons, 1-2 hops) downstream of the 21 strongest lamina carriers, computed on the full graph with edge weights sign x log1p",
+    "carriers_source": "21 lamina neurons with sign-consistent |d| >= 1 Hz in vision_battery_20260913_142507_full_drive12x12_tau30",
+    "battery": "data/calibration/vision_battery_20260913_163054_hop_probe_drive12x12",
+    "side_rule": "neuron_metadata side = coalesce(somaSide, rootSide); L/R required",
+    "consistency_rule": "plateau (last 50% of each 3 s hold) C-vs-D differential has the same sign in seeds 1042 and 2042 and min |d| >= 0.5 Hz",
+    "counts": {
+      "left": 23,
+      "right": 42
+    }
+  },
+  "left_candidates": [
+    42,
+    65,
+    1723,
+    5945,
+    7548,
+    7875,
+    8819,
+    8944,
+    18576,
+    20632,
+    45234,
+    53972,
+    104812,
+    107219,
+    107870,
+    112387,
+    128572,
+    130814,
+    137550,
+    138306,
+    140146,
+    140512,
+    140513
+  ],
+  "right_candidates": [
+    80,
+    6249,
+    9290,
+    10743,
+    13353,
+    14752,
+    15732,
+    17374,
+    17590,
+    18350,
+    22556,
+    25433,
+    26139,
+    28101,
+    28480,
+    29391,
+    31396,
+    32037,
+    32355,
+    35269,
+    38606,
+    44761,
+    45216,
+    46304,
+    47215,
+    50558,
+    51829,
+    61189,
+    63320,
+    68323,
+    72231,
+    76434,
+    86128,
+    88557,
+    92278,
+    100795,
+    103305,
+    103500,
+    104194,
+    110272,
+    121327,
+    142772
+  ],
+  "members": [
+    {
+      "node_index": 42,
+      "body_id": 10051,
+      "side": "L",
+      "type": "Li39",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 65,
+      "body_id": 10078,
+      "side": "L",
+      "type": "MeVC1",
+      "superclass": "visual_centrifugal",
+      "differential_hz": {
+        "1042": -0.6667,
+        "2042": -1.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 80,
+      "body_id": 10093,
+      "side": "R",
+      "type": "Am1",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": -1.3333,
+        "2042": -0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 1723,
+      "body_id": 11845,
+      "side": "L",
+      "type": "Dm6",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": -0.6667,
+        "2042": -1.3333
+      },
+      "first_seen_hop": "hop1"
+    },
+    {
+      "node_index": 5945,
+      "body_id": 16484,
+      "side": "L",
+      "type": "L2",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": -0.6667,
+        "2042": -1.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 6249,
+      "body_id": 16819,
+      "side": "R",
+      "type": "LPT31",
+      "superclass": "visual_projection",
+      "differential_hz": {
+        "1042": -0.6667,
+        "2042": -0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 7548,
+      "body_id": 18271,
+      "side": "L",
+      "type": "L2",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": -2.6667,
+        "2042": -1.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 7875,
+      "body_id": 18640,
+      "side": "L",
+      "type": "L2",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": -2.0,
+        "2042": -0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 8819,
+      "body_id": 19693,
+      "side": "L",
+      "type": "L3",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": -1.3333,
+        "2042": -1.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 8944,
+      "body_id": 19832,
+      "side": "L",
+      "type": "L2",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": -1.3333,
+        "2042": -1.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 9290,
+      "body_id": 20221,
+      "side": "R",
+      "type": "L2",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 2.0
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 10743,
+      "body_id": 21847,
+      "side": "R",
+      "type": "L2",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 13353,
+      "body_id": 24762,
+      "side": "R",
+      "type": "L2",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 1.3333,
+        "2042": 1.3333
+      },
+      "first_seen_hop": "hop1"
+    },
+    {
+      "node_index": 14752,
+      "body_id": 26328,
+      "side": "R",
+      "type": "L2",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 15732,
+      "body_id": 27431,
+      "side": "R",
+      "type": "L2",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 1.3333,
+        "2042": 1.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 17374,
+      "body_id": 29274,
+      "side": "R",
+      "type": "L1",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 1.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 17590,
+      "body_id": 29519,
+      "side": "R",
+      "type": "L2",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 1.3333,
+        "2042": 1.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 18350,
+      "body_id": 30374,
+      "side": "R",
+      "type": "L2",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 1.3333,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 18576,
+      "body_id": 30632,
+      "side": "L",
+      "type": "L1",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": -0.6667,
+        "2042": -1.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 20632,
+      "body_id": 32985,
+      "side": "L",
+      "type": "L2",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": -2.0,
+        "2042": -1.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 22556,
+      "body_id": 35160,
+      "side": "R",
+      "type": "L1",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 1.3333,
+        "2042": 2.0
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 25433,
+      "body_id": 38412,
+      "side": "R",
+      "type": "L2",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 26139,
+      "body_id": 39218,
+      "side": "R",
+      "type": "L1",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 28101,
+      "body_id": 41422,
+      "side": "R",
+      "type": "L2",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 28480,
+      "body_id": 41856,
+      "side": "R",
+      "type": "L1",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 1.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 29391,
+      "body_id": 42891,
+      "side": "R",
+      "type": "L1",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 2.6667,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 31396,
+      "body_id": 45179,
+      "side": "R",
+      "type": "L1",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 32037,
+      "body_id": 45912,
+      "side": "R",
+      "type": "T1",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 32355,
+      "body_id": 46265,
+      "side": "R",
+      "type": "L2",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 2.0
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 35269,
+      "body_id": 49638,
+      "side": "R",
+      "type": "L3",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 38606,
+      "body_id": 53531,
+      "side": "R",
+      "type": "L1",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 1.3333,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 44761,
+      "body_id": 60811,
+      "side": "R",
+      "type": "L2",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 1.3333,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 45216,
+      "body_id": 61359,
+      "side": "R",
+      "type": "L3",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 1.3333,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 45234,
+      "body_id": 61381,
+      "side": "L",
+      "type": "R1-R6",
+      "superclass": "ol_sensory",
+      "differential_hz": {
+        "1042": 2.0,
+        "2042": 2.0
+      },
+      "first_seen_hop": "hop1"
+    },
+    {
+      "node_index": 46304,
+      "body_id": 62672,
+      "side": "R",
+      "type": "L3",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 47215,
+      "body_id": 63763,
+      "side": "R",
+      "type": "T1",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 50558,
+      "body_id": 67840,
+      "side": "R",
+      "type": "R1-R6",
+      "superclass": "ol_sensory",
+      "differential_hz": {
+        "1042": -67.3333,
+        "2042": -67.3333
+      },
+      "first_seen_hop": "hop1"
+    },
+    {
+      "node_index": 51829,
+      "body_id": 69412,
+      "side": "R",
+      "type": "L3",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 53972,
+      "body_id": 72043,
+      "side": "L",
+      "type": "L1",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": -2.6667,
+        "2042": -0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 61189,
+      "body_id": 81069,
+      "side": "R",
+      "type": "L3",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 2.6667,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 63320,
+      "body_id": 83728,
+      "side": "R",
+      "type": "L3",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 1.3333,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 68323,
+      "body_id": 90302,
+      "side": "R",
+      "type": "L3",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 1.3333,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop1"
+    },
+    {
+      "node_index": 72231,
+      "body_id": 95486,
+      "side": "R",
+      "type": "R1-R6",
+      "superclass": "ol_sensory",
+      "differential_hz": {
+        "1042": -66.6667,
+        "2042": -68.0
+      },
+      "first_seen_hop": "hop1"
+    },
+    {
+      "node_index": 76434,
+      "body_id": 101218,
+      "side": "R",
+      "type": "L3",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 1.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 86128,
+      "body_id": 114688,
+      "side": "R",
+      "type": "Lai",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 2.6667,
+        "2042": 0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 88557,
+      "body_id": 118233,
+      "side": "R",
+      "type": "R1-R6",
+      "superclass": "ol_sensory",
+      "differential_hz": {
+        "1042": -56.6667,
+        "2042": -56.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 92278,
+      "body_id": 123853,
+      "side": "R",
+      "type": "R1-R6",
+      "superclass": "ol_sensory",
+      "differential_hz": {
+        "1042": -56.6667,
+        "2042": -56.0
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 100795,
+      "body_id": 138265,
+      "side": "R",
+      "type": "R1-R6",
+      "superclass": "ol_sensory",
+      "differential_hz": {
+        "1042": -42.6667,
+        "2042": -43.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 103305,
+      "body_id": 143260,
+      "side": "R",
+      "type": "R1-R6",
+      "superclass": "ol_sensory",
+      "differential_hz": {
+        "1042": -42.6667,
+        "2042": -43.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 103500,
+      "body_id": 143639,
+      "side": "R",
+      "type": "R1-R6",
+      "superclass": "ol_sensory",
+      "differential_hz": {
+        "1042": -67.3333,
+        "2042": -66.0
+      },
+      "first_seen_hop": "hop1"
+    },
+    {
+      "node_index": 104194,
+      "body_id": 145058,
+      "side": "R",
+      "type": "R1-R6",
+      "superclass": "ol_sensory",
+      "differential_hz": {
+        "1042": -66.6667,
+        "2042": -68.6667
+      },
+      "first_seen_hop": "hop1"
+    },
+    {
+      "node_index": 104812,
+      "body_id": 146396,
+      "side": "L",
+      "type": "R1-R6",
+      "superclass": "ol_sensory",
+      "differential_hz": {
+        "1042": 64.6667,
+        "2042": 66.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 107219,
+      "body_id": 152117,
+      "side": "L",
+      "type": "R1-R6",
+      "superclass": "ol_sensory",
+      "differential_hz": {
+        "1042": 64.6667,
+        "2042": 64.6667
+      },
+      "first_seen_hop": "hop1"
+    },
+    {
+      "node_index": 107870,
+      "body_id": 153792,
+      "side": "L",
+      "type": "R1-R6",
+      "superclass": "ol_sensory",
+      "differential_hz": {
+        "1042": 2.0,
+        "2042": 1.3333
+      },
+      "first_seen_hop": "hop1"
+    },
+    {
+      "node_index": 110272,
+      "body_id": 160659,
+      "side": "R",
+      "type": "R1-R6",
+      "superclass": "ol_sensory",
+      "differential_hz": {
+        "1042": -10.0,
+        "2042": -8.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 112387,
+      "body_id": 168001,
+      "side": "L",
+      "type": "R1-R6",
+      "superclass": "ol_sensory",
+      "differential_hz": {
+        "1042": 66.0,
+        "2042": 64.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 121327,
+      "body_id": 218454,
+      "side": "R",
+      "type": "L1",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": 0.6667,
+        "2042": 1.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 128572,
+      "body_id": 516748,
+      "side": "L",
+      "type": "L1",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": -2.6667,
+        "2042": -0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 130814,
+      "body_id": 520553,
+      "side": "L",
+      "type": "L3",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": -0.6667,
+        "2042": -0.6667
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 137550,
+      "body_id": 537438,
+      "side": "L",
+      "type": "L3",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": -1.3333,
+        "2042": -1.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 138306,
+      "body_id": 540509,
+      "side": "L",
+      "type": "L3",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": -0.6667,
+        "2042": -1.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 140146,
+      "body_id": 545921,
+      "side": "L",
+      "type": "L1",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": -1.3333,
+        "2042": -1.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 140512,
+      "body_id": 547135,
+      "side": "L",
+      "type": "L3",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": -0.6667,
+        "2042": -2.0
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 140513,
+      "body_id": 547136,
+      "side": "L",
+      "type": "L1",
+      "superclass": "ol_intrinsic",
+      "differential_hz": {
+        "1042": -0.6667,
+        "2042": -1.3333
+      },
+      "first_seen_hop": "hop2"
+    },
+    {
+      "node_index": 142772,
+      "body_id": 558063,
+      "side": "R",
+      "type": "R1-R6",
+      "superclass": "ol_sensory",
+      "differential_hz": {
+        "1042": -8.0,
+        "2042": -9.3333
+      },
+      "first_seen_hop": "hop2"
+    }
+  ],
+  "provenance": {
+    "hop_diagnostic": "data/calibration/vision_battery_20260913_163054_hop_probe_drive12x12/hop_diagnostic.json",
+    "hop1_corr": 0.999,
+    "hop1_carriers": "10/10 (p=0.003)",
+    "hop2_corr": 0.995,
+    "hop2_carriers": "61/70 (p=0.0005)",
+    "descending_refutation": "DN corr 0.059, 38/70 at chance (p=0.285); see docs/DECISIONS.md D1"
+  }
+}

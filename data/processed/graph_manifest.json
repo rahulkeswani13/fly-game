@@ -1,0 +1,79 @@
+{
+  "dataset": "MaleCNS v1.0",
+  "malecns_version": "v1.0",
+  "minimum_synapse_count": 5,
+  "neuron_count": 166700,
+  "edge_count": 6242118,
+  "sum_synapse_counts": 89860280,
+  "weight_magnitude_policy": "log1p",
+  "transmitter_signs": {
+    "acetylcholine": 1.0,
+    "gaba": -1.0,
+    "histamine": -1.0,
+    "glutamate": -1.0,
+    "unknown": 1.0
+  },
+  "consensus_nt_signs": {
+    "acetylcholine": 1.0,
+    "dopamine": 1.0,
+    "gaba": -1.0,
+    "glutamate": -1.0,
+    "histamine": -1.0,
+    "octopamine": 1.0,
+    "serotonin": 1.0,
+    "unclear": 1.0,
+    "unknown": 1.0
+  },
+  "retention_rule": "superclass is not null and superclass != '' and status != 'Glia' (rows with null status are retained)",
+  "input_files": {
+    "annotations": "body-annotations-male-cns-v1.0-minconf-0.5.feather",
+    "neurotransmitters": "body-neurotransmitters-male-cns-v1.0.feather",
+    "connectome_weights": "connectome-weights-male-cns-v1.0-minconf-0.5.feather"
+  },
+  "raw_file_hashes": {
+    "body-annotations-male-cns-v1.0-minconf-0.5.feather": "2177e246113e4cfbf1e7772ec37c6da1955ff22e8063d0b1f833101f99a9a3b2",
+    "body-neurotransmitters-male-cns-v1.0.feather": "95c9289220663abeb3409f3ad9e5a7f8a53f8093f5139d15502cd08da8879621",
+    "connectome-weights-male-cns-v1.0-minconf-0.5.feather": "e35da783d1c686b2b58b3b87cd6a403ae43bfcfba8bff28e08ef752c1a56afc1"
+  },
+  "processed_file_hashes": {
+    "body_ids.npy": "ddfa789213c8c5066400c026b65c112c267781c2e3ab380a39dd437866e704d6",
+    "graph_dest.npy": "117ce1e1a13a4f8510d583b311b1ef668641a15c51a353b0df94395e7d50d12a",
+    "graph_row_ptr.npy": "7637bd8b1d40511db7fffe54b52b161b970b05335140491a55eb1cc59a3f1928",
+    "graph_weight.npy": "73bcf559a5c73c0461623c2ab51a218b9ccce2c96f950530b205a7d662aa17de",
+    "neuron_metadata.parquet": "c85a31aebe21238c1f839c1208e01e9a1136a96144f68145323152124332cce1"
+  },
+  "dtype": {
+    "row_ptr": "uint64",
+    "destination": "uint32",
+    "weight": "float32",
+    "body_ids": "uint64"
+  },
+  "weight_stats": {
+    "min": -7.860185146331787,
+    "max": 7.538495063781738,
+    "mean": 0.6245490248497452
+  },
+  "rows_scanned": 151856684,
+  "peak_rss_mb": 218.4,
+  "created_at": "2026-09-12T20:42:36+00:00",
+  "visual_input_map": {
+    "file": "visual_input_map.parquet",
+    "sha256": "f6dd290cecc5c56c6207357acc64c0de040b475c2a64a90dcf0368e524ade41a",
+    "rows": 4188,
+    "wired": {
+      "R1-R6": 3335,
+      "R8p": 330,
+      "R8y": 481
+    },
+    "photoreceptors": {
+      "R1-R6": 3377,
+      "R8p": 330,
+      "R8y": 481
+    },
+    "driven_kinds": [
+      "R1-R6"
+    ],
+    "mapping": "WING-adapted (PLAN \u00a717 Option A); see flypong/vision/retina.py",
+    "frozen": true
+  }
+}

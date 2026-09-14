@@ -1,0 +1,18 @@
+# Motor decoder configuration (PLAN §20–23).
+#
+# center_bias and response_scale were filled by decoder calibration (Stage 6,
+# PLAN §22) from the fixed left/center/right target battery on 2026-09-13 and
+# are FROZEN — never reselected based on Pong score (PLAN §22, §54).
+# Readout population: visual-pathway neurons per owner decision Revision 2.2
+# (the §21 descending-neuron readout was experimentally refuted); the §21
+# DNa02-first rule and descending screen are recorded as overridden in
+# data/processed/decoder_neurons.json metadata. See docs/DECISIONS.md.
+# Source battery: data/calibration/vision_battery_20260913_173051_screen1212
+# (full graph, drive 12x12, 3 s holds, seeds 1042+2042): 28 R / 17 L
+# qualifying neurons, swing 2.32 Hz > cross-seed null 0.52 Hz.
+
+smoothing_ms: 150          # rate-estimate timescale (PLAN §23: start 100–200 ms)
+center_bias: -0.420168      # FROZEN Stage 6 (PLAN §22/§23)
+response_scale: 1.161064     # FROZEN Stage 6 (PLAN §22/§23)
+decoder_neurons_file: data/processed/decoder_neurons.json
+action_clip: 1.0           # action in [-1, +1] after tanh squashing

@@ -4,7 +4,32 @@
 # dependencies / build output
 node_modules/
 dist/
+build/
 
 # editors
 .vscode/
 .idea/
+
+# datasets & run artifacts (large; manifests/checksums stay in git — PLAN §6.1)
+# NOTE: git cannot re-include a file whose parent directory is excluded, so
+# data is ignored via `data/**` (not `data/`), the subdirectories are
+# re-included, and numpy arrays are then re-ignored explicitly.
+data/**
+!data/processed/
+!data/raw/
+data/processed/*
+!data/processed/graph_manifest.json
+!data/processed/*.json
+data/raw/*
+!data/raw/checksums.txt
+runs/
+
+# python / virtualenv / build / test artifacts
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
